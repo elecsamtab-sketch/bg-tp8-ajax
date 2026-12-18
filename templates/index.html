@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>CRUD-Persons - SPA (AJAX)</title>
+    <!-- CSS et JS sont dans le dossier "static" (arborescence Flask) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div id="table_container">
+
+        <!-- Formulaire d'ajout. L'ancien <form action="addPerson" method="POST"> est supprimé :
+             les données partent maintenant en AJAX (doNewData, slides 47, 60 à 63) -->
+        <div id="form_container">
+            <div class="form_group">
+                <label class="form_label">Nom:</label>
+                <input type="text" id="form_nom" class="form_field" name="valNom"/>
+            </div>
+            <div class="form_group">
+                <label class="form_label">Prénom:</label>
+                <input type="text" id="form_prenom" class="form_field" name="valPrenom"/>
+            </div>
+            <div class="form_group">
+                <label class="form_label">Points:</label>
+                <input type="number" id="form_points" class="form_field" name="valPoints"/>
+            </div>
+            <!-- Bouton Ajouter : simple <button> avec onclick (slide 61) -->
+            <button class="btn-add" onclick="doNewData()">Ajouter</button>
+            <!-- Bouton Actualiser : recharge les données depuis le serveur (slide 47) -->
+            <button class="btn-actualiser" onclick="actualiser()">Actualiser</button>
+        </div>
+
+        <!-- Formulaire d'édition, caché par défaut (attribut hidden : slide 76) -->
+        <div id="form_edit_container" hidden>
+            <div class="form_group">
+                <label class="form_label">id:</label>
+                <input type="text" id="form_edit_id" class="form_field" name="valId" readonly/>
+            </div>
+            <div class="form_group">
+                <label class="form_label">Nom:</label>
+                <input type="text" id="form_edit_nom" class="form_field" name="valNom"/>
+            </div>
+            <div class="form_group">
+                <label class="form_label">Prénom:</label>
+                <input type="text" id="form_edit_prenom" class="form_field" name="valPrenom"/>
+            </div>
+            <div class="form_group">
+                <label class="form_label">Points:</label>
+                <input type="number" id="form_edit_points" class="form_field" name="valPoints"/>
+            </div>
+            <button class="btn-add" onclick="doEditData()">Edit</button>
+            <button class="btn-actualiser" onclick="annulerEdit()">Annuler</button>
+        </div>
+
+        <!-- Tableau : le corps est vide, il est rempli par JavaScript (slide 46) ; colonne Edit ajoutée (slide 73) -->
+        <table id="table">
+            <thead>
+                <tr>
+                    <th class="col_number">N°</th>
+                    <th class="col_text">Nom</th>
+                    <th class="col_text">Prénom</th>
+                    <th class="col_number">Points</th>
+                    <th class="col_chkbox">Select</th>
+                    <th class="col_edit">Edit</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+
+        <!-- Espace "Résumé" -->
+        <div id="container_summary">
+            <p id="p1">0 ligne(s)</p>
+            <p id="p2"></p>
+            <p id="p3">Total point(s)= 0</p>
+        </div>
+
+        <!-- Boutons de contrôle remis en place (slide 66) -->
+        <div id="container_btn">
+            <button class="btn-consol" onclick="consoleTableau()">Console Tableau</button>
+            <button class="btn-del" onclick="deleteRow()">Supprimer</button>
+        </div>
+    </div>
+
+    <!-- Fichier JS externe, à la fin du body -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

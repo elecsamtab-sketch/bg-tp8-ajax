@@ -1,0 +1,123 @@
+/* ============================================================
+   style.css - CRUD-Persons (TP8 : SPA avec AJAX)
+   ============================================================ */
+
+/* ---------- Étape 1 : mise en forme du tableau ---------- */
+body {
+    background: #f4f4f4;
+}
+
+/* Conteneur : tableau au milieu + police globale Calibri en premier choix */
+#table_container {
+    width: 70%;
+    margin: 40px auto;                      /* centre le conteneur horizontalement */
+    background: #fff;
+    border: 1px solid #ddd;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    font-family: Calibri, Arial, sans-serif;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: #007bbd;
+    color: #fff;
+    padding: 10px;
+    font-size: 14px;
+}
+
+td {
+    padding: 10px;
+    border-bottom: 1px solid #e3e3e3;
+    font-size: 14px;
+}
+
+/* Classes affectées aux colonnes */
+.col_number { width: 70px; text-align: center; }
+.col_text   { text-align: left; padding-left: 12px; }
+.col_chkbox { width: 5%; text-align: center; }
+
+/* ---------- Étape 4 : espace "Résumé" ---------- */
+#container_summary {
+    display: flex;
+    justify-content: space-between;
+    background: #eee;
+    padding: 0 12px;
+    font-size: 14px;
+}
+#container_summary p { margin: 10px 0; }
+
+/* ---------- Étape 5 : formulaire de saisie ---------- */
+#form_container {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+.form_group { display: flex; align-items: center; gap: 6px; }
+.form_label { font-weight: bold; font-size: 13px; }
+.form_field { width: 160px; padding: 4px; border: 1px solid #777; }
+
+/* ---------- Étape 6 : boutons ---------- */
+#container_btn {
+    text-align: right;
+    padding: 12px;
+}
+.btn-add, .btn-del, .btn-consol {
+    border: none;
+    color: #fff;
+    font-weight: bold;
+    padding: 7px 10px;
+    margin-left: 6px;
+    cursor: pointer;
+}
+.btn-add    { background: #00b400; }   /* Ajouter */
+.btn-del    { background: #ff0000; }   /* Supprimer */
+.btn-consol { background: #bf8f00; }   /* Console Tableau */
+tbody tr:hover { background: #f1f8fc; }
+
+/* ============================================================
+   Ajouts du TP8
+   ============================================================ */
+
+/* Un élément avec l'attribut "hidden" doit vraiment disparaître.
+   Sans cette règle, "display:flex" de #form_container l'emporterait sur l'attribut hidden
+   (utilisé pour basculer entre formulaire d'ajout et d'édition : slides 76 à 80) */
+[hidden] { display: none !important; }
+
+/* Bouton Actualiser (slide 47) */
+.btn-actualiser {
+    background-color: black;
+    height: 32px;
+    cursor: pointer;
+    border: 0px;
+    color: white;
+    font-weight: bold;
+}
+
+/* Colonne Edit (slide 73) */
+.col_edit { text-align: center; width: 10%; }
+
+/* Bouton Edit affiché sur chaque ligne du tableau */
+.col_edit button {
+    background: #e6e6e6;
+    color: #555;
+    border: 1px solid #ccc;
+    padding: 3px 8px;
+    cursor: pointer;
+}
+
+/* Le formulaire d'édition a la même mise en forme que le formulaire d'ajout (slide 76) */
+#form_edit_container {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+#form_edit_container .form_field { width: 130px; }
+#form_edit_container .btn-add { padding: 7px 10px; }
